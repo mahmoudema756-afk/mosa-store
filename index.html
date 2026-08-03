@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متجر موسى للكتب التعليمية | MOSA STORE FOR BOOKS</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="متجر موسى للكتب التعليمية والمدرسية للمدرسين والطلاب. تسوق أفضل السلاسل التعليمية والكتب المدرسية بأسعار متميزة وشحن لكافة المحافظات.">
+  <meta name="keywords" content="كتب تعليمية, كتب مدرسية, متجر موسى, كتب للمدرسين, ملازم دراسية, Mosa Store">
+  
+  <!-- Google Fonts: Cairo & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & BRAND COLORS (MOSA STORE LOGO PALETTE)
+       Forest Green: #1B4D3E
+       Deep Green:   #12362B
+       Warm Orange:  #F26522
+       Donut Pink:   #F7A8B8
+       Background:   #F4F7F6
+       ========================================================================== */
+    :root {
+      --primary: #1B4D3E;
+      --primary-dark: #12362B;
+      --primary-light: #2A6E5A;
+      --primary-glow: rgba(27, 77, 62, 0.2);
+      
+      --accent: #F26522;
+      --accent-hover: #D95316;
+      --accent-glow: rgba(242, 101, 34, 0.25);
+      
+      --accent-pink: #F7A8B8;
+      
+      --bg-main: #F4F7F6;
+      --bg-card: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.92);
+      
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-light: #94A3B8;
+      
+      --border-color: #E2E8F0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(27, 77, 62, 0.08);
+      --shadow-lg: 0 18px 45px rgba(27, 77, 62, 0.16);
+      --shadow-orange: 0 8px 22px rgba(242, 101, 34, 0.3);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================================================
+       ANIMATIONS & KEYFRAMES (شويه انيميشن لزيزة)
+       ========================================================================== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(35px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      70% { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(-1deg); }
+    }
+
+    @keyframes pulseHeart {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.35); }
+      50% { transform: scale(0.95); }
+      75% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    @keyframes checkmarkDraw {
+      0% { stroke-dashoffset: 50; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .fade-in { animation: fadeIn 0.4s ease forwards; }
+    .slide-up { animation: slideUp 0.5s var(--transition-normal) forwards; }
+    .pulse-badge { animation: pulseHeart 0.5s var(--transition-bounce); }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-normal);
+    }
+
+    .header-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    /* EXACT USER LOGO STYLES */
+    .brand-logo-container {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo-img-wrapper {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid #FFFFFF;
+      background: #FFFFFF;
+      transition: var(--transition-normal);
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+
+    .brand-logo-container:hover .logo-img-wrapper {
+      transform: scale(1.08) rotate(-3deg);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .logo-img-actual {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      font-family: 'Outfit', 'Cairo', sans-serif;
+    }
+
+    .brand-name span.orange {
+      color: var(--accent);
+    }
+
+    .brand-subtitle {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* SEARCH BAR */
+    .search-box {
+      flex: 1;
+      max-width: 450px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 2.6rem 0.65rem 1.2rem;
+      border-radius: var(--radius-full);
+      border: 1.5px solid var(--border-color);
+      background: #FFFFFF;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      transition: var(--transition-fast);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-glow);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 1.1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    /* HEADER BUTTONS */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .btn-icon {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-normal);
+    }
+
+    .btn-icon:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 900;
+      width: 21px;
+      height: 21px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFFFFF;
+      box-shadow: var(--shadow-orange);
+    }
+
+    .btn-admin {
+      background: rgba(27, 77, 62, 0.08);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(27, 77, 62, 0.2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition-normal);
+    }
+
+    .btn-admin:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ==========================================================================
+       HERO BANNER
+       ========================================================================== */
+    .hero-section {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #153E32 100%);
+      color: #FFFFFF;
+      padding: 2.8rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(242, 101, 34, 0.22);
+      border: 1px solid rgba(242, 101, 34, 0.45);
+      color: #FFC09F;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      opacity: 0.92;
+      margin-bottom: 1.6rem;
+      font-weight: 500;
+    }
+
+    .hero-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .feature-item i {
+      color: var(--accent);
+    }
+
+    .hero-card-promo {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      text-align: center;
+      min-width: 250px;
+      box-shadow: var(--shadow-lg);
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+
+    .promo-icon {
+      width: 55px;
+      height: 55px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 0 auto 0.9rem;
+      box-shadow: var(--shadow-orange);
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT: BOOKS GRID & FILTERS
+       ========================================================================== */
+    .main-container {
+      max-width: 1280px;
+      margin: 2.2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title i {
+      color: var(--accent);
+    }
+
+    .category-filters {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      scrollbar-width: none;
+    }
+
+    .category-pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 0.5rem 1.2rem;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-fast);
+    }
+
+    .category-pill:hover, .category-pill.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* BOOKS GRID & SHIMMER CARDS */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .book-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1.5px solid var(--border-color);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-normal);
+      position: relative;
+    }
+
+    .book-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(27, 77, 62, 0.35);
+    }
+
+    .book-thumb-container {
+      position: relative;
+      width: 100%;
+      height: 245px;
+      background: #F1F5F9;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-normal);
+    }
+
+    .book-card:hover .book-thumb {
+      transform: scale(1.08);
+    }
+
+    .stock-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .stock-badge.available { background: rgba(27, 77, 62, 0.92); }
+    .stock-badge.out { background: rgba(220, 38, 38, 0.92); }
+
+    .book-details {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .book-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 1.1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.5;
+    }
+
+    .book-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .book-price {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .book-price small {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .btn-add-cart {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition-normal);
+      box-shadow: var(--shadow-orange);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-add-cart::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      background-size: 200% 100%;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn-add-cart:hover::after {
+      opacity: 1;
+      animation: shimmerSweep 1.5s infinite;
+    }
+
+    .btn-add-cart:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: scale(1.05);
+    }
+
+    .btn-add-cart:disabled {
+      background: var(--text-light);
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    /* LOADING SPINNER & EMPTY STATE */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1.5px dashed var(--border-color);
+      grid-column: 1 / -1;
+    }
+
+    .empty-state i {
+      font-size: 3.5rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(27, 77, 62, 0.15);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       DRAWER & MODALS
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(7px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      z-index: 210;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.4s var(--transition-normal);
+    }
+
+    .drawer.active {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: 1.25rem 1.5rem;
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #FFFFFF;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-full);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-fast);
+    }
+
+    .btn-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(90deg);
+    }
+
+    .drawer-body {
+      padding: 1.25rem 1.5rem;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .drawer-footer {
+      padding: 1.25rem 1.5rem;
+      background: #F8FAFC;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-item-img {
+      width: 58px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      background: #F1F5F9;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 0.2rem;
+    }
+
+    .cart-item-price {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .cart-qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #F1F5F9;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-full);
+    }
+
+    .btn-qty {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .cart-qty-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .cart-summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .cart-summary-line.total {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: var(--transition-normal);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      width: 100%;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.88rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: var(--transition-normal);
+      box-shadow: var(--shadow-orange);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    /* FORMS & MODAL BOXES */
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: #FFFFFF;
+      font-size: 0.9rem;
+      color: var(--text-main);
+      outline: none;
+      transition: var(--transition-fast);
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-glow);
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.35s var(--transition-normal);
+      position: relative;
+    }
+
+    .modal-box.wide { max-width: 1000px; }
+
+    .modal-header {
+      padding: 1.2rem 1.5rem;
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .modal-body { padding: 1.5rem; }
+
+    .payment-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .payment-option {
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      background: #FFFFFF;
+    }
+
+    .payment-option:hover { border-color: var(--primary-light); }
+
+    .payment-option.active {
+      border-color: var(--accent);
+      background: rgba(242, 101, 34, 0.06);
+    }
+
+    .payment-option i {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .payment-option.active i { color: var(--accent); }
+
+    .payment-option span {
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .payment-notice {
+      background: #FFF8F0;
+      border: 1.5px solid #FFE0C2;
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .receipt-preview {
+      max-height: 150px;
+      border-radius: var(--radius-sm);
+      margin-top: 0.6rem;
+      display: block;
+      border: 1px solid var(--border-color);
+    }
+
+    /* ADMIN DASHBOARD */
+    .admin-nav {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .admin-tab-btn {
+      padding: 0.85rem 1.3rem;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: var(--transition-fast);
+    }
+
+    .admin-tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .admin-tab-content { display: none; }
+    .admin-tab-content.active { display: block; }
+
+    .admin-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-md);
+      background: rgba(27, 77, 62, 0.1);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .data-table th, .data-table td {
+      padding: 0.85rem 1rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .data-table th {
+      background: #F1F5F9;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .badge-success { background: #DCFCE7; color: #166534; }
+    .badge-warning { background: #FEF3C7; color: #92400E; }
+    .badge-danger  { background: #FEE2E2; color: #991B1B; }
+
+    .btn-action-danger {
+      background: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .btn-action-danger:hover {
+      background: #DC2626;
+      color: #FFFFFF;
+    }
+
+    .btn-action-success {
+      background: #DCFCE7;
+      color: #166534;
+      border: 1px solid #BBF7D0;
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .btn-action-success:hover {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      padding: 3rem 1.5rem 1.5rem;
+      margin-top: auto;
+      border-top: 4px solid var(--accent);
+    }
+
+    .footer-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.88rem;
+      opacity: 0.95;
+    }
+
+    .designer-credit-box {
+      background: rgba(242, 101, 34, 0.18);
+      border: 1px solid rgba(242, 101, 34, 0.45);
+      padding: 0.45rem 1.2rem;
+      border-radius: var(--radius-full);
+      font-weight: 900;
+      color: #FFC09F;
+      letter-spacing: 0.6px;
+      font-family: 'Outfit', sans-serif;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* TOAST NOTIFICATION */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .toast {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 0.85rem 1.3rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.35s ease;
+      border-right: 5px solid var(--accent);
+    }
+
+    .toast.success { border-right-color: #22C55E; }
+    .toast.error { border-right-color: #EF4444; }
+
+    /* CONFETTI CANVAS */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 250;
+    }
+
+    @media (max-width: 768px) {
+      .header-container { padding: 0.6rem 1rem; flex-wrap: wrap; }
+      .search-box { order: 3; max-width: 100%; width: 100%; margin-top: 0.4rem; }
+      .hero-title { font-size: 1.65rem; }
+      .hero-card-promo { display: none; }
+      .payment-methods-grid { grid-template-columns: 1fr; }
+      .books-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+      .book-thumb-container { height: 185px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CONFETTI CANVAS FOR CELEBRATION ANIMATION -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- ==========================================
+       HEADER & BRAND LOGO
+       ========================================== -->
+  <header class="header">
+    <div class="header-container">
+      <!-- BRAND LOGO WITH EXACT USER IMAGE -->
+      <a href="#" class="brand-logo-container">
+        <div class="logo-img-wrapper">
+          <img src="logo.jpg" alt="MOSA STORE" class="logo-img-actual" onerror="this.onerror=null; this.src='https://via.placeholder.com/100x100?text=MOSA';">
+        </div>
+        <div class="brand-text-group">
+          <h1 class="brand-name">موسى <span class="orange">STORE</span></h1>
+          <span class="brand-subtitle">Mosa store for books • 01203738930</span>
+        </div>
+      </a>
+
+      <!-- SEARCH BAR -->
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="searchInput" class="search-input" placeholder="ابحث باسم الكتاب أو المرحلة التعليمية...">
+      </div>
+
+      <!-- ACTIONS: CART & ADMIN -->
+      <div class="header-actions">
+        <button class="btn-admin" onclick="openAdminModal()">
+          <i class="fa-solid fa-lock"></i>
+          <span>لوحة الأدمن</span>
+        </button>
+
+        <button class="btn-icon" id="cartIconBtn" onclick="openCartDrawer()" title="سلة الشراء">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       HERO BANNER
+       ========================================== -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <span>المتجر المتخصص المعتمد للمدرسين والطلاب</span>
+        </div>
+        <h2 class="hero-title">أفضل الكتب والملخصات التعليمية <span>بين يديك</span></h2>
+        <p class="hero-subtitle">تسوق أحدث السلاسل الدراسية للمدرسين والطلاب مع شحن سريع لكافة المحافظات وخيارات دفع متنوعة.</p>
+        
+        <div class="hero-features">
+          <div class="feature-item">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>توصيل سريع لكل المحافظات</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>طباعة أصلية عالية الجودة</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>فودافون كاش - InstaPay - كاش</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card-promo">
+        <div class="promo-icon">
+          <i class="fa-solid fa-book-open-reader"></i>
+        </div>
+        <h4 style="font-weight: 800; font-size: 1.1rem; margin-bottom: 0.3rem;">الطلبات المباشرة</h4>
+        <p style="font-size: 0.8rem; opacity: 0.85; margin-bottom: 0.8rem;">تواصل مباشر عبر الواتساب للكميات والاستفسارات</p>
+        <a href="https://wa.me/201203738930" target="_blank" style="display: inline-flex; align-items: center; gap: 0.4rem; background: #25D366; color: #fff; padding: 0.45rem 1rem; border-radius: 99px; text-decoration: none; font-weight: 800; font-size: 0.85rem;">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>01203738930</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       MAIN CONTENT: BOOKS GRID & FILTERS
+       ========================================== -->
+  <main class="main-container">
+    <div class="section-header">
+      <h3 class="section-title">
+        <i class="fa-solid fa-book-bookmark"></i>
+        <span>الكتب والملخصات المتاحة</span>
+      </h3>
+
+      <div class="category-filters">
+        <button class="category-pill active" onclick="filterCategory('all', this)">الكل</button>
+        <button class="category-pill" onclick="filterCategory('رياضيات', this)">الرياضيات</button>
+        <button class="category-pill" onclick="filterCategory('علوم', this)">العلوم والفيزياء</button>
+        <button class="category-pill" onclick="filterCategory('عربي', this)">اللغة العربية</button>
+        <button class="category-pill" onclick="filterCategory('إنجليزي', this)">اللغة الإنجليزية</button>
+      </div>
+    </div>
+
+    <!-- BOOKS GRID -->
+    <div class="books-grid" id="booksGrid">
+      <div class="empty-state">
+        <div class="spinner"></div>
+        <p style="margin-top: 1rem; color: var(--text-muted); font-weight: 700;">جاري تحميل الكتب من Google Sheets...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==========================================
+       CART DRAWER
+       ========================================== -->
+  <div class="modal-overlay" id="cartOverlay" onclick="closeCartDrawer()"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <i class="fa-solid fa-bag-shopping" style="color: var(--accent);"></i>
+        <span>سلة المشتريات</span>
+      </div>
+      <button class="btn-close" onclick="closeCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div class="cart-summary-line">
+        <span>إجمالي الكتب:</span>
+        <span id="cartSubtotalVal">0 ج.م</span>
+      </div>
+      <div class="cart-summary-line total">
+        <span>المجموع:</span>
+        <span id="cartTotalVal" style="color: var(--accent);">0 ج.م</span>
+      </div>
+
+      <button class="btn-accent" style="margin-top: 1rem;" onclick="openCheckoutModal()">
+        <span>متابعة الشراء وتأكيد الطلب</span>
+        <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==========================================
+       CHECKOUT MODAL
+       ========================================== -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fa-solid fa-clipboard-check" style="color: var(--accent);"></i>
+          <span>تأكيد طلب الشراء</span>
+        </h3>
+        <button class="btn-close" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">الاسم بالكامل (اسم المدرس / المشتري) *</label>
+            <input type="text" id="custName" class="form-input" required placeholder="أدخل اسمك الثلاثي">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">رقم الهاتف / الواتساب *</label>
+            <input type="tel" id="custPhone" class="form-input" required placeholder="01xxxxxxxx">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">المحافظة (لتحديد سعر الشحن تلقائياً) *</label>
+            <select id="custGov" class="form-select" required onchange="updateShippingFee()">
+              <option value="">اختر المحافظة...</option>
+              <option value="القاهرة" data-shipping="40">القاهرة (شحن 40 ج.م)</option>
+              <option value="الجيزة" data-shipping="40">الجيزة (شحن 40 ج.م)</option>
+              <option value="الإسكندرية" data-shipping="50">الإسكندرية (شحن 50 ج.م)</option>
+              <option value="القليوبية" data-shipping="45">القليوبية (شحن 45 ج.م)</option>
+              <option value="الشرقية" data-shipping="50">الشرقية (شحن 50 ج.م)</option>
+              <option value="الدقهلية" data-shipping="50">الدقهلية (شحن 50 ج.م)</option>
+              <option value="الغربية" data-shipping="50">الغربية (شحن 50 ج.م)</option>
+              <option value="المنوفية" data-shipping="50">المنوفية (شحن 50 ج.م)</option>
+              <option value="البحيرة" data-shipping="50">البحيرة (شحن 50 ج.م)</option>
+              <option value="كفر الشيخ" data-shipping="50">كفر الشيخ (شحن 50 ج.م)</option>
+              <option value="دمياط" data-shipping="55">دمياط (شحن 55 ج.م)</option>
+              <option value="بورسعيد" data-shipping="55">بورسعيد (شحن 55 ج.م)</option>
+              <option value="الإسماعيلية" data-shipping="55">الإسماعيلية (شحن 55 ج.م)</option>
+              <option value="السويس" data-shipping="55">السويس (شحن 55 ج.م)</option>
+              <option value="الفيوم" data-shipping="55">الفيوم (شحن 55 ج.م)</option>
+              <option value="بني سويف" data-shipping="60">بني سويف (شحن 60 ج.م)</option>
+              <option value="المنيا" data-shipping="65">المنيا (شحن 65 ج.م)</option>
+              <option value="أسيوط" data-shipping="65">أسيوط (شحن 65 ج.م)</option>
+              <option value="سوهاج" data-shipping="65">سوهاج (شحن 65 ج.م)</option>
+              <option value="قنا" data-shipping="70">قنا (شحن 70 ج.م)</option>
+              <option value="الأقصر" data-shipping="70">الأقصر (شحن 70 ج.م)</option>
+              <option value="أسوان" data-shipping="75">أسوان (شحن 75 ج.م)</option>
+              <option value="محافظة أخرى" data-shipping="80">محافظة أخرى (شحن 80 ج.م)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">العنوان التفصيلي *</label>
+            <textarea id="custAddress" class="form-textarea" rows="2" required placeholder="اسم الشارع، رقم المبنى، العلامة المميزة..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">اختر طريقة الدفع *</label>
+            <div class="payment-methods-grid">
+              <div class="payment-option active" id="optVodafone" onclick="selectPaymentMethod('vodafone')">
+                <i class="fa-solid fa-mobile-retro"></i>
+                <span>فودافون كاش</span>
+              </div>
+              <div class="payment-option" id="optInstapay" onclick="selectPaymentMethod('instapay')">
+                <i class="fa-solid fa-bolt"></i>
+                <span>InstaPay</span>
+              </div>
+              <div class="payment-option" id="optCod" onclick="selectPaymentMethod('cod')">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+                <span>كاش عند الاستلام</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="receiptUploadBox" class="payment-notice">
+            <div style="font-weight: 800; color: var(--primary); margin-bottom: 0.3rem;">
+              <i class="fa-solid fa-circle-info"></i>
+              <span id="paymentGuideTitle">يرجى التحويل إلى رقم فودافون كاش: 01203738930</span>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.8rem;">
+              بعد إتمام التحويل، يرجى إرفاق صورة إيصال التحويل (Screenshot) لإكمال الطلب:
+            </p>
+            <input type="file" id="receiptFileInput" accept="image/*" class="form-input" onchange="handleReceiptUpload(event)">
+            <img id="receiptPreviewImg" class="receipt-preview" style="display: none;">
+          </div>
+
+          <div style="background: #F8FAFC; border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.2rem;">
+            <div class="cart-summary-line">
+              <span>إجمالي الكتب:</span>
+              <span id="checkoutSubtotal">0 ج.م</span>
+            </div>
+            <div class="cart-summary-line">
+              <span>مصاريف الشحن:</span>
+              <span id="checkoutShipping">0 ج.م</span>
+            </div>
+            <div class="cart-summary-line total">
+              <span>المجموع الكلي النهائي:</span>
+              <span id="checkoutTotal" style="color: var(--accent);">0 ج.م</span>
+            </div>
+          </div>
+
+          <button type="submit" id="btnSubmitOrder" class="btn-accent">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>إرسال الطلب الآن</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       SUCCESS MODAL
+       ========================================== -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-box" style="text-align: center; max-width: 450px;">
+      <div class="modal-body" style="padding: 2.5rem 1.5rem;">
+        <div style="width: 76px; height: 76px; background: #DCFCE7; color: #166534; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.2rem; box-shadow: 0 8px 20px rgba(34, 197, 94, 0.25);">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5" style="stroke-dasharray: 50; animation: checkmarkDraw 0.6s ease forwards;"/>
+          </svg>
+        </div>
+        <h3 style="font-size: 1.45rem; font-weight: 900; color: var(--primary); margin-bottom: 0.5rem;">تم استلام طلبك بنجاح! 🎉</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">
+          رقم الطلب الخاص بك: <strong id="successOrderId" style="color: var(--accent);">#ORD-1234</strong>
+        </p>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          تم تسجيل بياناتك بنجاح وسنتواصل معك عبر الواتساب لتأكيد موعد الشحن.
+        </p>
+        <a id="successWhatsappBtn" href="#" target="_blank" class="btn-primary" style="background: #25D366; border: none; text-decoration: none;">
+          <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i>
+          <span>متابعة الطلب عبر الواتساب</span>
+        </a>
+        <button onclick="closeSuccessModal()" style="margin-top: 0.8rem; background: transparent; border: none; color: var(--text-muted); font-weight: 700; cursor: pointer; width: 100%;">إغلاق النافذة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       ADMIN DASHBOARD & AUTH MODALS
+       ========================================== -->
+  <div class="modal-overlay" id="adminAuthModal">
+    <div class="modal-box" style="max-width: 400px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.1rem; font-weight: 800;">تسجيل دخول الأدمن</h3>
+        <button class="btn-close" onclick="closeAdminAuthModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label class="form-label">كلمة السر *</label>
+            <input type="password" id="adminPassInput" class="form-input" placeholder="أدخل كلمة المرور" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-key"></i>
+            <span>دخول لوحة التحكم</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="adminDashboardModal">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <h3 style="font-size: 1.2rem; font-weight: 800; display: flex; align-items: center; gap: 0.6rem;">
+          <i class="fa-solid fa-user-shield" style="color: var(--accent);"></i>
+          <span>لوحة تحكم الأدمن - متجر موسى</span>
+        </h3>
+        <button class="btn-close" onclick="closeAdminDashboard()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="admin-stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+            <div>
+              <div class="stat-val" id="statTotalBooks">0</div>
+              <div class="stat-lbl">إجمالي الكتب</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(242, 101, 34, 0.1); color: var(--accent);"><i class="fa-solid fa-cart-flatbed"></i></div>
+            <div>
+              <div class="stat-val" id="statTotalOrders">0</div>
+              <div class="stat-lbl">الطلبات الواردة</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background: rgba(34, 197, 94, 0.1); color: #16A34A;"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div>
+              <div class="stat-val" id="statTotalSales">0 ج.م</div>
+              <div class="stat-lbl">مبيعات الطلبات المسلمة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-nav">
+          <button class="admin-tab-btn active" onclick="switchAdminTab('booksTab', this)">
+            <i class="fa-solid fa-book-medical"></i> إدارة الكتب والمعروضات
+          </button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('ordersTab', this)">
+            <i class="fa-solid fa-boxes-packing"></i> إدارة الطلبات الواردة
+          </button>
+        </div>
+
+        <!-- TAB 1: BOOKS -->
+        <div class="admin-tab-content active" id="booksTab">
+          <div style="background: #F8FAFC; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.2rem; margin-bottom: 1.5rem;">
+            <h4 style="font-weight: 800; font-size: 1rem; color: var(--primary); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+              <i class="fa-solid fa-circle-plus"></i>
+              <span id="bookFormTitle">إضافة كتاب جديد</span>
+            </h4>
+
+            <form id="bookForm" onsubmit="handleBookFormSubmit(event)">
+              <input type="hidden" id="editBookId" value="">
+              
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div class="form-group">
+                  <label class="form-label">اسم الكتاب *</label>
+                  <input type="text" id="bookNameInput" class="form-input" required placeholder="مثال: التميز في الرياضيات">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">السعر (ج.م) *</label>
+                  <input type="number" id="bookPriceInput" class="form-input" required min="1" placeholder="150">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">المخزون المتاح (عدد النسخ) *</label>
+                  <input type="number" id="bookStockInput" class="form-input" required min="0" placeholder="50">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">مصدر صورة الكتاب *</label>
+                <div style="display: flex; gap: 1.5rem; margin-bottom: 0.6rem;">
+                  <label style="font-size: 0.88rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.4rem;">
+                    <input type="radio" name="imgSource" value="url" checked onchange="toggleImgSourceMode('url')">
+                    <span>رابط صورة مباشر (URL)</span>
+                  </label>
+                  <label style="font-size: 0.88rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.4rem;">
+                    <input type="radio" name="imgSource" value="file" onchange="toggleImgSourceMode('file')">
+                    <span>رفع صورة من الجهاز (Local Upload)</span>
+                  </label>
+                </div>
+
+                <div id="imgUrlBox">
+                  <input type="url" id="bookImgUrlInput" class="form-input" placeholder="https://example.com/book.jpg">
+                </div>
+                <div id="imgFileBox" style="display: none;">
+                  <input type="file" id="bookImgFileInput" class="form-input" accept="image/*" onchange="handleBookImgFileUpload(event)">
+                </div>
+                <img id="bookImgPreview" style="max-height: 100px; border-radius: var(--radius-sm); margin-top: 0.5rem; display: none;">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">وصف قصير للكتاب / المرحلة التعليمية</label>
+                <textarea id="bookDescInput" class="form-textarea" rows="2" placeholder="أدخل تفاصيل ومحتوى الكتاب..."></textarea>
+              </div>
+
+              <div style="display: flex; gap: 0.8rem;">
+                <button type="submit" class="btn-primary" style="flex: 1;">
+                  <i class="fa-solid fa-floppy-disk"></i>
+                  <span id="btnSaveBookText">حفظ الكتاب</span>
+                </button>
+                <button type="button" onclick="resetBookForm()" class="btn-admin" style="background: #E2E8F0; color: var(--text-main); border: none;">إلغاء</button>
+              </div>
+            </form>
+          </div>
+
+          <h4 style="font-weight: 800; font-size: 1rem; margin-bottom: 0.8rem;">قائمة الكتب المعروضة في المتجر</h4>
+          <div style="overflow-x: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الصورة</th>
+                  <th>اسم الكتاب</th>
+                  <th>السعر</th>
+                  <th>المخزون</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminBooksTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: ORDERS -->
+        <div class="admin-tab-content" id="ordersTab">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.8rem;">
+            <h4 style="font-weight: 800; font-size: 1rem; color: var(--primary);">قائمة الطلبات الواردة من العملاء</h4>
+            <button class="btn-action-danger" onclick="handleClearCompletedOrders()">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>حذف الطلبات المؤكدة (تم التسليم)</span>
+            </button>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>اسم المشتري / الهاتف</th>
+                  <th>المحافظة والعنوان</th>
+                  <th>الكتب المطلوبة</th>
+                  <th>الإجمالي</th>
+                  <th>الدفع والإيصال</th>
+                  <th>الحالة</th>
+                  <th>الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="receiptModal" onclick="closeReceiptModal()">
+    <div style="max-width: 90vw; max-height: 90vh;">
+      <img id="lightboxImg" style="max-width: 100%; max-height: 85vh; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+    </div>
+  </div>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3 class="brand-name" style="color: #fff; font-size: 1.6rem;">موسى <span class="orange">STORE</span></h3>
+        <p style="font-size: 0.88rem; opacity: 0.85; line-height: 1.6;">
+          المتجر المتخصص المعتمد لبيع الكتب التعليمية والملازم الدراسية للمدرسين والطلاب في جميع المراحل التعليمية.
+        </p>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem;">التواصل والدعم</h4>
+        <div style="font-size: 0.9rem; margin-bottom: 0.5rem; display:flex; align-items:center; gap:0.6rem;">
+          <i class="fa-brands fa-whatsapp" style="color: var(--accent);"></i>
+          <span>الواتساب المباشر: 01203738930</span>
+        </div>
+        <div style="font-size: 0.9rem; margin-bottom: 0.5rem; display:flex; align-items:center; gap:0.6rem;">
+          <i class="fa-solid fa-phone" style="color: var(--accent);"></i>
+          <span>رقم الهاتف: 01203738930</span>
+        </div>
+        <div style="font-size: 0.9rem; display:flex; align-items:center; gap:0.6rem;">
+          <i class="fa-solid fa-truck" style="color: var(--accent);"></i>
+          <span>التوصيل لكافة محافظات الجمهورية</span>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem;">طرق الدفع المتاحة</h4>
+        <p style="font-size: 0.88rem; opacity: 0.85; margin-bottom: 0.8rem;">نوفر أسهل وأأمن طرق الدفع الإلكتروني والنقدي:</p>
+        <div style="display: flex; gap: 0.8rem; font-size: 1.5rem; color: var(--accent);">
+          <i class="fa-solid fa-mobile-retro" title="فودافون كاش"></i>
+          <i class="fa-solid fa-bolt" title="InstaPay"></i>
+          <i class="fa-solid fa-hand-holding-dollar" title="كاش عند الاستلام"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        © <span id="currentYear"></span> جميع الحقوق محفوظة لـ <strong>متجر موسى للكتب التعليمية</strong>
+      </div>
+      
+      <div class="designer-credit-box">
+        Designed by Mahmoud Emad
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ==========================================
+       JAVASCRIPT & GOOGLE SHEETS API ENGINE
+       ========================================== -->
+  <script>
+    /* 1. GOOGLE APPS SCRIPT URL (ضع الرابط بين الكوتين) */
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyS-RX2n8qnoVGdN13E2J-AX8Tct-KAngDr5vd6uPMPv_w6GmgZzIY5eG1YIDgjZ0P/exec";
+
+    /* ADMIN PASSWORD */
+    const ADMIN_PASSWORD = "123456";
+
+    /* STATE VARIABLES */
+    let storeBooks = [];
+    let storeOrders = [];
+    let cartItems = [];
+
+    /* FALLBACK SAMPLE BOOKS */
+    const FALLBACK_BOOKS = [
+      {
+        id: "BK-101",
+        name: "سلسلة التميز في الرياضيات - الصف الثالث الإعدادي",
+        price: 160,
+        stock: 25,
+        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80",
+        description: "شرح كامل لمنهج الرياضيات مع التمارين والحلول النموذجية واختبارات السنوات السابقة.",
+        shippingFee: 0
+      },
+      {
+        id: "BK-102",
+        name: "دليل المعلم في العلوم والفيزياء - المرحلة الثانوية",
+        price: 210,
+        stock: 18,
+        image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=600&auto=format&fit=crop&q=80",
+        description: "كتاب شامل للمدرسين يحتوي على بنك أسئلة وتجارب عملات ونماذج الإجابة المعيارية.",
+        shippingFee: 0
+      },
+      {
+        id: "BK-103",
+        name: "المساعد الشامل في اللغة العربية - الثانوية العامة",
+        price: 185,
+        stock: 30,
+        image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&auto=format&fit=crop&q=80",
+        description: "تغطية كاملة لفروع النحو والبلاغة والنصوص والأدب مع خرائط ذهنية توضيحية.",
+        shippingFee: 0
+      },
+      {
+        id: "BK-104",
+        name: "Master English Teacher Guide - Prep 2",
+        price: 175,
+        stock: 12,
+        image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=600&auto=format&fit=crop&q=80",
+        description: "Comprehensive English grammar, vocabulary & worksheets designed for secondary teachers.",
+        shippingFee: 0
+      }
+    ];
+
+    let currentSelectedPayment = 'vodafone';
+    let uploadedReceiptBase64 = '';
+    let uploadedBookImgBase64 = '';
+
+    /* ==========================================================================
+       2. ROBUST GOOGLE APPS SCRIPT API ENGINE (HANDLES POST & GET FALLBACK)
+       ========================================================================== */
+    async function apiCall(action, payload = {}) {
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("YOUR_GOOGLE_APPS_SCRIPT_URL_HERE")) {
+        return { success: false, isPlaceholder: true };
+      }
+
+      const fullPayload = { action, ...payload };
+
+      // Strategy 1: Standard POST with text/plain (Avoids CORS Preflight issues in GAS)
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'cors',
+          redirect: 'follow',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(fullPayload)
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.success !== undefined) return data;
+        }
+      } catch (err) {
+        console.warn("POST Request failed, trying GET fallback...", err);
+      }
+
+      // Strategy 2: GET Fallback with URI encoded payload
+      try {
+        const jsonStr = encodeURIComponent(JSON.stringify(fullPayload));
+        const getUrl = `${GOOGLE_SCRIPT_URL}?action=${action}&payload=${jsonStr}&t=${Date.now()}`;
+        const response = await fetch(getUrl, {
+          method: 'GET',
+          mode: 'cors',
+          redirect: 'follow'
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          return data;
+        }
+      } catch (err) {
+        console.error("GET Request failed:", err);
+      }
+
+      return { success: false, error: "تعذر الاتصال بشيت جوجل. يرجى التأكد من نشر السكربت كـ Web App بخيار Anyone." };
+    }
+
+    /* ==========================================================================
+       3. INITIALIZATION & DATA FETCHING
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      fetchInitialData();
+      setupSearchAndFilters();
+    });
+
+    async function fetchInitialData() {
+      const res = await apiCall("getInitialData");
+
+      if (res.isPlaceholder) {
+        console.warn("Google Apps Script URL is placeholder. Using local fallback data.");
+        showToast("تنبيه: يتم العرض من البيانات التوضيحية لحين وضع رابط Google Apps Script.", "info");
+        storeBooks = FALLBACK_BOOKS;
+        renderBooksGrid(storeBooks);
+        return;
+      }
+
+      if (res.success) {
+        storeBooks = res.books || [];
+        storeOrders = res.orders || [];
+        renderBooksGrid(storeBooks);
+        showToast("تم جلب أحدث البيانات بنجاح من شيت جوجل ✓", "success");
+      } else {
+        showToast("فشل الاتصال بشيت جوجل، يتم استخدام البيانات المحلية.", "error");
+        storeBooks = FALLBACK_BOOKS;
+        renderBooksGrid(storeBooks);
+      }
+    }
+
+    /* ==========================================================================
+       4. STOREFRONT RENDER & FILTERS
+       ========================================================================== */
+    function renderBooksGrid(booksToRender) {
+      const container = document.getElementById("booksGrid");
+      if (!booksToRender || booksToRender.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>لا توجد كتب متوفرة حالياً</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">جرب البحث باسم آخر أو اختيار قسم مختلف.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = booksToRender.map(book => {
+        const isOutOfStock = Number(book.stock) <= 0;
+        const inCart = cartItems.find(item => item.id === book.id);
+        const qtyInCart = inCart ? inCart.quantity : 0;
+
+        return `
+          <div class="book-card slide-up">
+            <div class="book-thumb-container">
+              <img src="${book.image || 'https://via.placeholder.com/300x400?text=MOSA+STORE'}" 
+                   alt="${book.name}" 
+                   class="book-thumb"
+                   onerror="this.src='https://via.placeholder.com/300x400?text=MOSA+STORE'">
+              <div class="stock-badge ${isOutOfStock ? 'out' : 'available'}">
+                <i class="fa-solid ${isOutOfStock ? 'fa-circle-xmark' : 'fa-circle-check'}"></i>
+                <span>${isOutOfStock ? 'نفذت الكمية' : 'متوفر ' + book.stock + ' نسخة'}</span>
+              </div>
+            </div>
+
+            <div class="book-details">
+              <h4 class="book-title" title="${book.name}">${book.name}</h4>
+              <p class="book-desc">${book.description || 'كتاب تعليمي متميز للمدرسين والطلاب'}</p>
+
+              <div class="book-footer">
+                <div class="book-price">
+                  ${book.price} <small>ج.م</small>
+                </div>
+
+                <button class="btn-add-cart" 
+                        onclick="addToCart('${book.id}')" 
+                        ${isOutOfStock ? 'disabled' : ''}>
+                  <i class="fa-solid fa-cart-plus"></i>
+                  <span>${qtyInCart > 0 ? 'في السلة (' + qtyInCart + ')' : 'أضف للسلة'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setupSearchAndFilters() {
+      const searchInput = document.getElementById("searchInput");
+      searchInput.addEventListener("input", (e) => {
+        const val = e.target.value.trim().toLowerCase();
+        const filtered = storeBooks.filter(b => 
+          b.name.toLowerCase().includes(val) || 
+          (b.description && b.description.toLowerCase().includes(val))
+        );
+        renderBooksGrid(filtered);
+      });
+    }
+
+    function filterCategory(cat, el) {
+      document.querySelectorAll(".category-pill").forEach(pill => pill.classList.remove("active"));
+      el.classList.add("active");
+
+      if (cat === 'all') {
+        renderBooksGrid(storeBooks);
+      } else {
+        const filtered = storeBooks.filter(b => 
+          b.name.includes(cat) || (b.description && b.description.includes(cat))
+        );
+        renderBooksGrid(filtered);
+      }
+    }
+
+    /* ==========================================================================
+       5. CART MANAGEMENT & DRAWER
+       ========================================================================== */
+    function addToCart(bookId) {
+      const book = storeBooks.find(b => b.id === bookId);
+      if (!book) return;
+
+      if (Number(book.stock) <= 0) {
+        showToast("عذراً، هذا الكتاب نفذت كميته من المخزن.", "error");
+        return;
+      }
+
+      const existingIndex = cartItems.findIndex(i => i.id === bookId);
+      if (existingIndex > -1) {
+        if (cartItems[existingIndex].quantity + 1 > book.stock) {
+          showToast(`لا يمكنك إضافة أكثر من ${book.stock} نسخ كحد أقصى للمخزون المتوفر.`, "error");
+          return;
+        }
+        cartItems[existingIndex].quantity += 1;
+      } else {
+        cartItems.push({
+          id: book.id,
+          name: book.name,
+          price: Number(book.price),
+          image: book.image,
+          quantity: 1
+        });
+      }
+
+      // Pulse Badge Animation
+      const badge = document.getElementById("cartCountBadge");
+      badge.classList.remove("pulse-badge");
+      void badge.offsetWidth;
+      badge.classList.add("pulse-badge");
+
+      updateCartUI();
+      showToast(`تمت إضافة "${book.name}" إلى السلة 🛒`, "success");
+      renderBooksGrid(storeBooks);
+    }
+
+    function updateCartQty(bookId, delta) {
+      const index = cartItems.findIndex(i => i.id === bookId);
+      if (index === -1) return;
+
+      const book = storeBooks.find(b => b.id === bookId);
+
+      if (delta > 0 && book && cartItems[index].quantity + 1 > book.stock) {
+        showToast(`وصلت للحد الأقصى المتاح بالمخزن (${book.stock})`, "error");
+        return;
+      }
+
+      cartItems[index].quantity += delta;
+      if (cartItems[index].quantity <= 0) {
+        cartItems.splice(index, 1);
+      }
+
+      updateCartUI();
+      renderBooksGrid(storeBooks);
+    }
+
+    function updateCartUI() {
+      const countBadge = document.getElementById("cartCountBadge");
+      const totalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+      countBadge.textContent = totalCount;
+
+      const container = document.getElementById("cartItemsContainer");
+      if (cartItems.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+            <i class="fa-solid fa-basket-shopping" style="font-size: 3.5rem; color: var(--text-light); margin-bottom: 1rem;"></i>
+            <p style="font-weight: 800;">سلة المشتريات فارغة</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cartItems.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" class="cart-item-img" alt="${item.name}">
+            <div class="cart-item-info">
+              <h5 class="cart-item-title">${item.name}</h5>
+              <div class="cart-item-price">${item.price} ج.م × ${item.quantity}</div>
+            </div>
+            <div class="cart-qty-controls">
+              <button class="btn-qty" onclick="updateCartQty('${item.id}', 1)">+</button>
+              <span class="cart-qty-val">${item.quantity}</span>
+              <button class="btn-qty" onclick="updateCartQty('${item.id}', -1)">-</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      document.getElementById("cartSubtotalVal").textContent = subtotal + " ج.م";
+      document.getElementById("cartTotalVal").textContent = subtotal + " ج.م";
+    }
+
+    function openCartDrawer() {
+      document.getElementById("cartOverlay").classList.add("active");
+      document.getElementById("cartDrawer").classList.add("active");
+    }
+
+    function closeCartDrawer() {
+      document.getElementById("cartOverlay").classList.remove("active");
+      document.getElementById("cartDrawer").classList.remove("active");
+    }
+
+    /* ==========================================================================
+       6. CHECKOUT & CONFETTI CELEBRATION
+       ========================================================================== */
+    function openCheckoutModal() {
+      if (cartItems.length === 0) {
+        showToast("السلة فارغة، أضف بعض الكتب أولاً!", "error");
+        return;
+      }
+      closeCartDrawer();
+      updateCheckoutBreakdown();
+      document.getElementById("checkoutModal").classList.add("active");
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkoutModal").classList.remove("active");
+    }
+
+    function selectPaymentMethod(method) {
+      currentSelectedPayment = method;
+      document.querySelectorAll(".payment-option").forEach(opt => opt.classList.remove("active"));
+
+      const receiptBox = document.getElementById("receiptUploadBox");
+      const titleEl = document.getElementById("paymentGuideTitle");
+
+      if (method === 'vodafone') {
+        document.getElementById("optVodafone").classList.add("active");
+        receiptBox.style.display = "block";
+        titleEl.textContent = "يرجى التحويل إلى رقم فودافون كاش: 01203738930";
+      } else if (method === 'instapay') {
+        document.getElementById("optInstapay").classList.add("active");
+        receiptBox.style.display = "block";
+        titleEl.textContent = "يرجى التحويل عبر InstaPay للرقم: 01203738930 أو المعرف mosa@instapay";
+      } else {
+        document.getElementById("optCod").classList.add("active");
+        receiptBox.style.display = "none";
+      }
+    }
+
+    function updateShippingFee() {
+      updateCheckoutBreakdown();
+    }
+
+    function getSelectedShippingFee() {
+      const select = document.getElementById("custGov");
+      const selectedOption = select.options[select.selectedIndex];
+      if (!selectedOption || !selectedOption.dataset.shipping) return 0;
+      return Number(selectedOption.dataset.shipping) || 0;
+    }
+
+    function updateCheckoutBreakdown() {
+      const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const shipping = getSelectedShippingFee();
+      const total = subtotal + shipping;
+
+      document.getElementById("checkoutSubtotal").textContent = subtotal + " ج.م";
+      document.getElementById("checkoutShipping").textContent = shipping + " ج.م";
+      document.getElementById("checkoutTotal").textContent = total + " ج.م";
+    }
+
+    function handleReceiptUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.size > 5 * 1024 * 1024) {
+        showToast("حجم صورة الإيصال كبير جداً. اختر صورة أقل من 5 ميجابايت.", "error");
+        e.target.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedReceiptBase64 = evt.target.result;
+        const preview = document.getElementById("receiptPreviewImg");
+        preview.src = uploadedReceiptBase64;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleCheckoutSubmit(e) {
+      e.preventDefault();
+
+      if (cartItems.length === 0) {
+        showToast("السلة فارغة!", "error");
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const gov = document.getElementById("custGov").value;
+      const address = document.getElementById("custAddress").value.trim();
+
+      if (!name || !phone || !gov || !address) {
+        showToast("يرجى ملء كافة البيانات المطلوبة.", "error");
+        return;
+      }
+
+      if ((currentSelectedPayment === 'vodafone' || currentSelectedPayment === 'instapay') && !uploadedReceiptBase64) {
+        showToast("يرجى إرفاق صورة إيصال التحويل لإتمام الطلب عبر " + (currentSelectedPayment === 'vodafone' ? 'فودافون كاش' : 'InstaPay'), "error");
+        return;
+      }
+
+      const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const shippingFee = getSelectedShippingFee();
+      const totalAmount = subtotal + shippingFee;
+
+      const orderPayload = {
+        customerName: name,
+        phone: phone,
+        governorate: gov,
+        address: address,
+        items: cartItems.map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity })),
+        subtotal: subtotal,
+        shippingFee: shippingFee,
+        totalAmount: totalAmount,
+        paymentMethod: currentSelectedPayment === 'vodafone' ? 'فودافون كاش' : (currentSelectedPayment === 'instapay' ? 'InstaPay' : 'كاش عند الاستلام'),
+        receiptImage: uploadedReceiptBase64
+      };
+
+      const submitBtn = document.getElementById("btnSubmitOrder");
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<div class="spinner" style="width:20px;height:20px;border-width:2px;"></div> <span>جاري إرسال الطلب...</span>`;
+
+      let orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+
+      const apiRes = await apiCall("createOrder", { order: orderPayload });
+
+      if (apiRes.success && apiRes.orderId) {
+        orderId = apiRes.orderId;
+        if (apiRes.orders) storeOrders = apiRes.orders;
+      } else {
+        // Save locally if offline/demo
+        orderPayload.id = orderId;
+        orderPayload.status = 'جديد';
+        orderPayload.date = new Date().toLocaleString('ar-EG');
+        storeOrders.unshift(orderPayload);
+      }
+
+      // Reset
+      cartItems = [];
+      updateCartUI();
+      document.getElementById("checkoutForm").reset();
+      uploadedReceiptBase64 = '';
+      document.getElementById("receiptPreviewImg").style.display = "none";
+      closeCheckoutModal();
+
+      // Show Success Modal & Launch Confetti
+      document.getElementById("successOrderId").textContent = "#" + orderId;
+      const msg = encodeURIComponent(`مرحباً متجر موسى، أود متابعة طلبي رقم ${orderId}\nالاسم: ${name}\nالإجمالي: ${totalAmount} ج.م`);
+      document.getElementById("successWhatsappBtn").href = `https://wa.me/201203738930?text=${msg}`;
+      document.getElementById("successModal").classList.add("active");
+
+      launchConfetti();
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>إرسال الطلب الآن</span>`;
+    }
+
+    function closeSuccessModal() {
+      document.getElementById("successModal").classList.remove("active");
+    }
+
+    /* ==========================================================================
+       7. ADMIN PANEL LOGIC
+       ========================================================================== */
+    function openAdminModal() {
+      document.getElementById("adminAuthModal").classList.add("active");
+    }
+
+    function closeAdminAuthModal() {
+      document.getElementById("adminAuthModal").classList.remove("active");
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("adminPassInput").value;
+      if (pass === ADMIN_PASSWORD) {
+        closeAdminAuthModal();
+        document.getElementById("adminPassInput").value = '';
+        renderAdminDashboard();
+        document.getElementById("adminDashboardModal").classList.add("active");
+        showToast("تم تسجيل الدخول بنجاح إلى لوحة الأدمن 🔐", "success");
+      } else {
+        showToast("كلمة المرور غير صحيحة!", "error");
+      }
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById("adminDashboardModal").classList.remove("active");
+    }
+
+    function switchAdminTab(tabId, el) {
+      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".admin-tab-content").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById(tabId).classList.add("active");
+    }
+
+    function renderAdminDashboard() {
+      document.getElementById("statTotalBooks").textContent = storeBooks.length;
+      document.getElementById("statTotalOrders").textContent = storeOrders.length;
+      
+      const salesTotal = storeOrders
+        .filter(o => o.status === 'تم التسليم')
+        .reduce((sum, o) => sum + Number(o.totalAmount || 0), 0);
+      document.getElementById("statTotalSales").textContent = salesTotal + " ج.م";
+
+      const booksTbody = document.getElementById("adminBooksTableBody");
+      if (storeBooks.length === 0) {
+        booksTbody.innerHTML = `<tr><td colspan="5" style="text-align:center;">لا توجد كتب حالياً</td></tr>`;
+      } else {
+        booksTbody.innerHTML = storeBooks.map(b => `
+          <tr>
+            <td>
+              <img src="${b.image}" style="width: 42px; height: 52px; object-fit: cover; border-radius: 4px;" onerror="this.src='https://via.placeholder.com/50'">
+            </td>
+            <td><strong>${b.name}</strong></td>
+            <td>${b.price} ج.م</td>
+            <td>
+              <span class="badge ${Number(b.stock) > 0 ? 'badge-success' : 'badge-danger'}">
+                ${b.stock} نسخة
+              </span>
+            </td>
+            <td>
+              <div style="display:flex; gap:0.4rem;">
+                <button class="btn-action-success" onclick="editBookPrompt('${b.id}')">تعديل</button>
+                <button class="btn-action-danger" onclick="deleteBookItem('${b.id}')">
+                  <i class="fa-solid fa-trash"></i> حذف
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      const ordersTbody = document.getElementById("adminOrdersTableBody");
+      if (storeOrders.length === 0) {
+        ordersTbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">لا توجد طلبات واردة</td></tr>`;
+      } else {
+        ordersTbody.innerHTML = storeOrders.map(o => {
+          const isDelivered = o.status === 'تم التسليم';
+          const itemsStr = Array.isArray(o.items) 
+            ? o.items.map(i => `${i.name} (${i.quantity})`).join(', ')
+            : '';
+
+          return `
+            <tr>
+              <td><strong>#${o.id}</strong><br><small style="color:var(--text-light);">${o.date || ''}</small></td>
+              <td>
+                <strong>${o.customerName}</strong><br>
+                <a href="https://wa.me/20${o.phone}" target="_blank" style="color:var(--primary); font-weight:800; text-decoration:none;">
+                  <i class="fa-brands fa-whatsapp"></i> ${o.phone}
+                </a>
+              </td>
+              <td><strong>${o.governorate}</strong><br><small>${o.address}</small></td>
+              <td style="max-width:200px; font-size:0.8rem;">${itemsStr}</td>
+              <td><strong>${o.totalAmount} ج.م</strong></td>
+              <td>
+                <span class="badge badge-warning">${o.paymentMethod}</span>
+                ${o.receiptImage ? `
+                  <br><button onclick="openReceiptModal('${o.receiptImage}')" style="background:none; border:none; color:var(--primary); text-decoration:underline; cursor:pointer; font-size:0.78rem; font-weight:800; margin-top:4px;">
+                    <i class="fa-solid fa-image"></i> عرض الإيصال
+                  </button>
+                ` : ''}
+              </td>
+              <td>
+                <span class="badge ${isDelivered ? 'badge-success' : 'badge-warning'}">
+                  ${o.status || 'جديد'}
+                </span>
+              </td>
+              <td>
+                ${!isDelivered ? `
+                  <button class="btn-action-success" onclick="handleConfirmOrder('${o.id}')">
+                    <i class="fa-solid fa-check"></i> تأكيد إتمام الطلب
+                  </button>
+                ` : '<i class="fa-solid fa-circle-check" style="color:#16A34A;" title="مكتمل"></i>'}
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleImgSourceMode(mode) {
+      if (mode === 'url') {
+        document.getElementById("imgUrlBox").style.display = "block";
+        document.getElementById("imgFileBox").style.display = "none";
+      } else {
+        document.getElementById("imgUrlBox").style.display = "none";
+        document.getElementById("imgFileBox").style.display = "block";
+      }
+    }
+
+    function handleBookImgFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedBookImgBase64 = evt.target.result;
+        const preview = document.getElementById("bookImgPreview");
+        preview.src = uploadedBookImgBase64;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleBookFormSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editBookId").value;
+      const name = document.getElementById("bookNameInput").value.trim();
+      const price = Number(document.getElementById("bookPriceInput").value);
+      const stock = Number(document.getElementById("bookStockInput").value);
+      const desc = document.getElementById("bookDescInput").value.trim();
+
+      const imgMode = document.querySelector('input[name="imgSource"]:checked').value;
+      let finalImg = imgMode === 'url' ? document.getElementById("bookImgUrlInput").value.trim() : uploadedBookImgBase64;
+
+      if (!finalImg) {
+        finalImg = 'https://via.placeholder.com/300x400?text=MOSA+STORE';
+      }
+
+      const bookObj = {
+        id: editId || ('BK-' + Date.now()),
+        name: name,
+        price: price,
+        stock: stock,
+        description: desc,
+        image: finalImg
+      };
+
+      showToast("جاري حفظ البيانات...", "info");
+
+      const actionName = editId ? 'updateBook' : 'addBook';
+      const apiRes = await apiCall(actionName, { book: bookObj });
+
+      if (apiRes.success && apiRes.books) {
+        storeBooks = apiRes.books;
+      } else {
+        if (editId) {
+          const idx = storeBooks.findIndex(b => b.id === editId);
+          if (idx > -1) storeBooks[idx] = bookObj;
+        } else {
+          storeBooks.push(bookObj);
+        }
+      }
+
+      resetBookForm();
+      renderBooksGrid(storeBooks);
+      renderAdminDashboard();
+      showToast("تم حفظ الكتاب بنجاح! ✓", "success");
+    }
+
+    function editBookPrompt(bookId) {
+      const book = storeBooks.find(b => b.id === bookId);
+      if (!book) return;
+
+      document.getElementById("editBookId").value = book.id;
+      document.getElementById("bookNameInput").value = book.name;
+      document.getElementById("bookPriceInput").value = book.price;
+      document.getElementById("bookStockInput").value = book.stock;
+      document.getElementById("bookDescInput").value = book.description || '';
+      document.getElementById("bookImgUrlInput").value = book.image || '';
+
+      document.getElementById("bookFormTitle").textContent = "تعديل كتاب: " + book.name;
+      document.getElementById("btnSaveBookText").textContent = "تحديث التعديلات";
+    }
+
+    function resetBookForm() {
+      document.getElementById("bookForm").reset();
+      document.getElementById("editBookId").value = '';
+      uploadedBookImgBase64 = '';
+      document.getElementById("bookImgPreview").style.display = "none";
+      document.getElementById("bookFormTitle").textContent = "إضافة كتاب جديد";
+      document.getElementById("btnSaveBookText").textContent = "حفظ الكتاب";
+    }
+
+    async function deleteBookItem(bookId) {
+      if (!confirm("هل أنت تأكد من إزالة هذا الكتاب نهائياً من المتجر وقاعدة البيانات؟")) return;
+
+      showToast("جاري حذف الكتاب...", "info");
+      const apiRes = await apiCall("deleteBook", { id: bookId });
+
+      if (apiRes.success && apiRes.books) {
+        storeBooks = apiRes.books;
+      } else {
+        storeBooks = storeBooks.filter(b => b.id !== bookId);
+      }
+
+      renderBooksGrid(storeBooks);
+      renderAdminDashboard();
+      showToast("تم حذف الكتاب بنجاح ✓", "success");
+    }
+
+    async function handleConfirmOrder(orderId) {
+      if (!confirm("هل تريد تأكيد إتمام هذا الطلب؟ سيتم خصم الكميات من مخزون الكتب وتغيير الحالة إلى 'تم التسليم'.")) return;
+
+      showToast("جاري تأكيد الطلب وخصم المخزن...", "info");
+      const apiRes = await apiCall("confirmOrder", { orderId: orderId });
+
+      if (apiRes.success) {
+        if (apiRes.books) storeBooks = apiRes.books;
+        if (apiRes.orders) storeOrders = apiRes.orders;
+      } else {
+        const ord = storeOrders.find(o => o.id === orderId);
+        if (ord) {
+          ord.status = 'تم التسليم';
+          if (ord.items && Array.isArray(ord.items)) {
+            ord.items.forEach(item => {
+              const bk = storeBooks.find(b => b.id === item.id);
+              if (bk) bk.stock = Math.max(0, bk.stock - item.quantity);
+            });
+          }
+        }
+      }
+
+      renderBooksGrid(storeBooks);
+      renderAdminDashboard();
+      showToast("تمت العملية بنجاح! تم تحديث المخزون وحالة الطلب ✓", "success");
+    }
+
+    async function handleClearCompletedOrders() {
+      if (!confirm("هل أنت تأكد من حذف جميع الطلبات المسلمة (تم التسليم)؟")) return;
+
+      showToast("جاري حذف الطلبات المؤكدة...", "info");
+      const apiRes = await apiCall("clearCompletedOrders");
+
+      if (apiRes.success && apiRes.orders) {
+        storeOrders = apiRes.orders;
+      } else {
+        storeOrders = storeOrders.filter(o => o.status !== 'تم التسليم');
+      }
+
+      renderAdminDashboard();
+      showToast("تم تنظيف الطلبات المؤكدة بنجاح ✓", "success");
+    }
+
+    function openReceiptModal(base64Img) {
+      document.getElementById("lightboxImg").src = base64Img;
+      document.getElementById("receiptModal").classList.add("active");
+    }
+
+    function closeReceiptModal() {
+      document.getElementById("receiptModal").classList.remove("active");
+    }
+
+    /* ==========================================================================
+       8. UTILITIES: TOAST & CONFETTI PARTICLES
+       ========================================================================== */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${type === 'success' ? 'fa-circle-check' : (type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info')}"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#F26522', '#1B4D3E', '#F7A8B8', '#FFD166', '#06D6A0'];
+
+      for (let i = 0; i < 80; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: (Math.random() - 0.5) * 12,
+          vy: (Math.random() - 0.5) * 12 - 4,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10
+        });
+      }
+
+      let opacity = 1;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        opacity -= 0.015;
+
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.2; // gravity
+          p.rotation += p.rotSpeed;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, opacity);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+        });
+
+        if (opacity > 0) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+  </script>
+</body>
+</html>
